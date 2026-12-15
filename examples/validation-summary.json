@@ -1,0 +1,23 @@
+{
+  "spark": "4.0.1",
+  "python": "3.12.16",
+  "java": "OpenJDK 21",
+  "validation": {
+    "spark_unit_tests": "6 passed",
+    "2000_user_streaming_and_snapshot_acceptance": "passed",
+    "50000_user_8_shard_scale_acceptance": "passed",
+    "checkpoint_replay": "passed",
+    "late_event_recovery": "passed",
+    "canonical_snapshot_financial_and_grain_controls": "passed",
+    "python_syntax_compile": "passed",
+    "compose_and_ci_yaml_parse": "passed",
+    "utc_serialization": "passed"
+  },
+  "not_executed": [
+    "Live Kafka broker or Spark Kafka connector",
+    "Docker image build",
+    "Remote/distributed Spark or cloud object-storage deployment",
+    "Delta Lake or Iceberg deployment"
+  ],
+  "notes": "Benchmark runs measured actual Spark local streaming and snapshot writes. Only the serialized cutoff timezone was normalized afterward; a dedicated Spark unit test verifies UTC export. No real product traffic or production SLA is claimed."
+}

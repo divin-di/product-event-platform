@@ -1,0 +1,203 @@
+{
+  "source": {
+    "users_requested": 2000,
+    "initial_records": 8883,
+    "clock_records": 1,
+    "late_records": 3,
+    "initial_shards": 1
+  },
+  "seed": 42,
+  "streaming_stages": [
+    {
+      "delivery": "01_initial",
+      "bronze": {
+        "input_rows": 8883,
+        "num_batches": 1,
+        "rows_dropped_by_watermark": 0,
+        "watermark": null
+      },
+      "live_dedup": {
+        "input_rows": 8883,
+        "num_batches": 2,
+        "rows_dropped_by_watermark": 0,
+        "watermark": "2025-01-01T11:30:00.000Z"
+      },
+      "live_windows": {
+        "input_rows": 8858,
+        "num_batches": 2,
+        "rows_dropped_by_watermark": 0,
+        "watermark": "2025-01-01T11:30:00.000Z"
+      },
+      "counts": {
+        "bronze": 8883,
+        "live_events": 8858,
+        "live_windows": 0
+      },
+      "elapsed_seconds": 10.12
+    },
+    {
+      "delivery": "02_clock_advance",
+      "bronze": {
+        "input_rows": 1,
+        "num_batches": 1,
+        "rows_dropped_by_watermark": 0,
+        "watermark": null
+      },
+      "live_dedup": {
+        "input_rows": 1,
+        "num_batches": 2,
+        "rows_dropped_by_watermark": 0,
+        "watermark": "2025-01-02T12:00:00.000Z"
+      },
+      "live_windows": {
+        "input_rows": 1,
+        "num_batches": 2,
+        "rows_dropped_by_watermark": 0,
+        "watermark": "2025-01-02T12:00:00.000Z"
+      },
+      "counts": {
+        "bronze": 8884,
+        "live_events": 8859,
+        "live_windows": 59
+      },
+      "elapsed_seconds": 3.283
+    },
+    {
+      "delivery": "03_late",
+      "bronze": {
+        "input_rows": 3,
+        "num_batches": 1,
+        "rows_dropped_by_watermark": 0,
+        "watermark": null
+      },
+      "live_dedup": {
+        "input_rows": 3,
+        "num_batches": 1,
+        "rows_dropped_by_watermark": 3,
+        "watermark": "2025-01-02T12:00:00.000Z"
+      },
+      "live_windows": {
+        "input_rows": 0,
+        "num_batches": 1,
+        "rows_dropped_by_watermark": 0,
+        "watermark": null
+      },
+      "counts": {
+        "bronze": 8887,
+        "live_events": 8859,
+        "live_windows": 59
+      },
+      "elapsed_seconds": 1.628
+    },
+    {
+      "delivery": "03_late",
+      "bronze": {
+        "input_rows": 0,
+        "num_batches": 1,
+        "rows_dropped_by_watermark": 0,
+        "watermark": null
+      },
+      "live_dedup": {
+        "input_rows": 0,
+        "num_batches": 1,
+        "rows_dropped_by_watermark": 0,
+        "watermark": null
+      },
+      "live_windows": {
+        "input_rows": 0,
+        "num_batches": 1,
+        "rows_dropped_by_watermark": 0,
+        "watermark": null
+      },
+      "counts": {
+        "bronze": 8887,
+        "live_events": 8859,
+        "live_windows": 59
+      },
+      "elapsed_seconds": 1.063
+    }
+  ],
+  "checkpoint_replay_unchanged": true,
+  "late_event_live_count": 0,
+  "late_event_authoritative_count": 1,
+  "all_snapshot_controls_passed": true,
+  "snapshot_metrics": {
+    "raw_rows": 8887,
+    "decision_counts": {
+      "ACCEPTED": 8860,
+      "INVALID_REVENUE": 1,
+      "EVENT_ID_CONFLICT": 2,
+      "INVALID_SCHEMA_VERSION": 1,
+      "DUPLICATE": 22,
+      "INVALID_JSON_OR_TYPE": 1
+    },
+    "canonical_events": 8860,
+    "sessions": 2668,
+    "total_revenue_cents": 4109593,
+    "daily_metrics": [
+      {
+        "event_date": "2025-01-01",
+        "events": 8859,
+        "daily_active_users": 2000,
+        "purchases": 522,
+        "revenue_cents": 4109593
+      },
+      {
+        "event_date": "2025-01-02",
+        "events": 1,
+        "daily_active_users": 1,
+        "purchases": 0,
+        "revenue_cents": 0
+      }
+    ],
+    "daily_funnel": [
+      {
+        "session_date": "2025-01-01",
+        "sessions": 2667,
+        "view_sessions": 2667,
+        "cart_sessions": 1001,
+        "conversion_sessions": 521
+      },
+      {
+        "session_date": "2025-01-02",
+        "sessions": 1,
+        "view_sessions": 0,
+        "cart_sessions": 0,
+        "conversion_sessions": 0
+      }
+    ],
+    "experiment_metrics": [
+      {
+        "experiment_id": "checkout_v2",
+        "variant": "A",
+        "exposed_users": 999,
+        "converted_users": 231,
+        "revenue_cents": 1847880,
+        "conversion_rate": 0.23123123123123124
+      },
+      {
+        "experiment_id": "checkout_v2",
+        "variant": "B",
+        "exposed_users": 1000,
+        "converted_users": 291,
+        "revenue_cents": 2261713,
+        "conversion_rate": 0.291
+      }
+    ],
+    "experiment_health": [
+      {
+        "experiment_id": "checkout_v2",
+        "crossovers_excluded": 1,
+        "immature_users_excluded": 0,
+        "observation_cutoff": "2025-01-02T14:00:00Z",
+        "users_a": 999,
+        "users_b": 1000,
+        "expected_per_arm": 999.5,
+        "srm_chi_square": 0.0005002501250625312,
+        "srm_alert": false
+      }
+    ]
+  },
+  "elapsed_seconds": 25.345,
+  "evidence_note": "Observation cutoff serialization normalized from the verified local driver timezone (America/Chicago) to UTC, matching the recorded event-time watermark plus its two-hour delay. All counts, metrics and elapsed times are measured and unchanged."
+}
